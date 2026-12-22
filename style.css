@@ -1,19 +1,38 @@
 /* ============================================================
    极简阅读
-   暖白底 #FDFCFA / 墨黑 #1F1D1A / 赭石 #B5462F / 暖灰 #8A857C
+   浅色：暖白底 #FDFCFA / 墨黑 #1F1D1A / 赭石 #B5462F / 暖灰 #6F6A62
+   深色：暖墨底 #171411 / 米白 #F4EFE6 / 陶土橙 #E08A6B / 暖灰 #A99E90
+   颜色随系统 prefers-color-scheme 自动切换
    单栏窄栏，正文 17px，行高 1.9
    ============================================================ */
 
 :root {
+  color-scheme: light;
   --bg: #FDFCFA;
   --ink: #1F1D1A;
   --body: #3A3733;
   --muted: #6F6A62;
   --accent: #B5462F;
   --line: #ECE7E0;
+  --quote: #6A645C;
+  --accent-soft: rgba(181, 70, 47, .4);
 
   --serif: Georgia, "Songti SC", "STSong", "Noto Serif SC",
     "Source Han Serif SC", SimSun, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #171411;
+    --ink: #F4EFE6;
+    --body: #D9D1C5;
+    --muted: #A99E90;
+    --accent: #E08A6B;
+    --line: #322B24;
+    --quote: #BCB1A3;
+    --accent-soft: rgba(224, 138, 107, .42);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -45,6 +64,11 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -56,7 +80,7 @@ a:hover {
 .post-body a,
 .entry-excerpt a {
   text-decoration: underline;
-  text-decoration-color: rgba(181, 70, 47, .4);
+  text-decoration-color: var(--accent-soft);
   text-underline-offset: 3px;
   transition: color .18s ease, text-decoration-color .18s ease;
 }
@@ -229,7 +253,7 @@ main { padding: 44px 0 0; }
   margin: 1.6em 0;
   padding-left: 1.2em;
   border-left: 2px solid var(--line);
-  color: #6A645C;
+  color: var(--quote);
 }
 .post-body blockquote p { margin: .45em 0; }
 
